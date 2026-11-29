@@ -1,0 +1,79 @@
+{
+  "model_version": "v1-20261129",
+  "features": [
+    "amount",
+    "log_amount",
+    "hour",
+    "velocity_1h",
+    "velocity_24h",
+    "amount_zscore",
+    "amount_ratio",
+    "is_new_receiver",
+    "is_new_device",
+    "hour_familiarity",
+    "log_secs_since_last",
+    "hist_count"
+  ],
+  "iso_lo": 0.3524866282690662,
+  "iso_hi": 0.6826435531240886,
+  "ensemble_weight": 0.0,
+  "threshold": 0.05158740282058716,
+  "target_recall": 0.85,
+  "data": "synthetic rural micro-transaction simulator",
+  "seed": 42,
+  "metrics": {
+    "test": {
+      "Rule baseline": {
+        "pr_auc": 0.1070466991255391,
+        "recall": 0.4027777777777778,
+        "precision": 0.25,
+        "f1": 0.30851063829787234,
+        "fpr": 0.012990406510134757
+      },
+      "Isolation Forest": {
+        "pr_auc": 0.23702372792602916,
+        "recall": 0.8958333333333334,
+        "precision": 0.03604862372502445,
+        "f1": 0.06930826057756884,
+        "fpr": 0.2575310761879876
+      },
+      "XGBoost": {
+        "pr_auc": 0.8247776939081526,
+        "recall": 0.8194444444444444,
+        "precision": 0.5501165501165501,
+        "f1": 0.6582984658298466,
+        "fpr": 0.007204449587517265
+      },
+      "XGBoost + SMOTE": {
+        "pr_auc": 0.839382662518446,
+        "recall": 0.8159722222222222,
+        "precision": 0.5845771144278606,
+        "f1": 0.6811594202898551,
+        "fpr": 0.006233901974691105
+      },
+      "Ensemble": {
+        "pr_auc": 0.833464851713545,
+        "recall": 0.8159722222222222,
+        "precision": 0.5875,
+        "f1": 0.6831395348837209,
+        "fpr": 0.006159244466012169
+      }
+    },
+    "thresholds": {
+      "Rule baseline": 0.5,
+      "Isolation Forest": 0.2969108908078304,
+      "XGBoost": 0.02816276252269745,
+      "XGBoost + SMOTE": 0.0503702238202095,
+      "Ensemble": 0.05158740282058716
+    },
+    "latency_ms": {
+      "p50": 7.255401499989489,
+      "p95": 7.869400399995641
+    }
+  },
+  "versions": {
+    "python": "3.13.16",
+    "sklearn": "1.6.1",
+    "xgboost": "3.4.1"
+  }
+}

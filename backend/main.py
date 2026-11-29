@@ -203,5 +203,7 @@ def metrics(_: None = Depends(auth)):
             "evaluation": scorer.meta.get("metrics")}
 
 
-if (BASE / "frontend").is_dir():   # must stay last so API routes win
-    app.mount("/", StaticFiles(directory=BASE / "frontend", html=True), name="frontend")
+# frontend/ may sit next to main.py or one level up (repo root); mount last so API routes win
+FRONTEND = next((p for p in (BASE / "frontend", BASE.parent / "frontend") if p.is_dir()), None)
+if FRONTEND:
+    app.mount("/", StaticFiles(directory=FRONTEND, html=True), name="frontend")

@@ -85,7 +85,7 @@ table{width:100%;border-collapse:collapse;font-size:13px}td,th{padding:5px 6px;b
   </section>
 </main>
 <details style="max-width:1100px;margin:0 auto 24px;padding:0 24px"><summary class="mute">Advanced</summary>
-  <label>API base URL (blank = same origin)</label><input id="base" placeholder="https://your-app.onrender.com">
+  <label>API base URL (blank = same origin)</label><input id="base" placeholder="blank = same origin">
 </details>
 
 <script>
@@ -161,6 +161,9 @@ $("bNew").onclick = newUser;
 $("bVerify").onclick = () => verify($("otp").value);
 $("bWrong").onclick = () => verify("000000");
 $("bMetrics").onclick = metrics;
+const RENDER_URL = "https://fraud-shield-project-nx23.onrender.com";
+const sameHost = ["localhost", "127.0.0.1", new URL(RENDER_URL).hostname].includes(location.hostname);
+$("base").value = sameHost ? "" : RENDER_URL;   // opened from GitHub Pages or a file: call the Render API
 newUser();
 api("/health").then(r => { $("health").textContent = r.ok ? `online · ${r.data.model_version} · SMS ${r.data.sms_mode}` : "offline"; }).catch(() => { $("health").textContent = "offline"; });
 </script>

@@ -3,90 +3,154 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
 <title>Fraud Shield</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
-:root{--bg:#f6f7f9;--card:#fff;--ink:#14171f;--mute:#667085;--line:#e4e7ec;--brand:#0f766e;--ok:#15803d;--okbg:#dcfce7;--warn:#b45309;--warnbg:#fef3c7;--bad:#b91c1c;--badbg:#fee2e2}
-@media(prefers-color-scheme:dark){:root{--bg:#0e1116;--card:#171b22;--ink:#e8eaee;--mute:#98a2b3;--line:#2a303a;--brand:#2dd4bf;--ok:#4ade80;--okbg:#14301f;--warn:#fbbf24;--warnbg:#3a2a0b;--bad:#f87171;--badbg:#3b1515}}
-*{box-sizing:border-box}body{margin:0;font:15px/1.5 system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:var(--bg);color:var(--ink)}
-header{padding:20px 24px;display:flex;align-items:center;gap:12px;flex-wrap:wrap}
-header h1{font-size:20px;margin:0}header p{margin:0;color:var(--mute);flex:1;min-width:220px}
-.pill{font-size:12px;padding:3px 10px;border-radius:99px;background:var(--card);border:1px solid var(--line);color:var(--mute)}
-main{display:grid;grid-template-columns:repeat(auto-fit,minmax(340px,1fr));gap:16px;padding:0 24px 32px;max-width:1100px;margin:auto}
-.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:18px}
-.card h2{font-size:14px;margin:0 0 12px;text-transform:uppercase;letter-spacing:.05em;color:var(--mute)}
-label{display:block;font-size:12px;color:var(--mute);margin:10px 0 3px}
-input{width:100%;padding:8px 10px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink);font:inherit}
-.row{display:flex;gap:8px}.row>*{flex:1}
-button{font:inherit;padding:8px 14px;border-radius:8px;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer}
-button.primary{background:var(--brand);border-color:var(--brand);color:#fff}button:disabled{opacity:.5;cursor:not-allowed}
-.steps{display:flex;gap:8px;flex-wrap:wrap;margin:6px 0 4px}
-.badge{display:inline-block;padding:4px 12px;border-radius:99px;font-weight:600}
-.approved{background:var(--okbg);color:var(--ok)}.held{background:var(--warnbg);color:var(--warn)}.declined{background:var(--badbg);color:var(--bad)}
-.bar{position:relative;height:10px;border-radius:99px;background:var(--line);margin:14px 0 6px}
-.bar i{position:absolute;left:0;top:0;bottom:0;border-radius:99px;background:var(--brand)}
-.bar b{position:absolute;top:-4px;bottom:-4px;width:2px;background:var(--bad)}
-small,.mute{color:var(--mute);font-size:12px}
-table{width:100%;border-collapse:collapse;font-size:13px}td,th{padding:5px 6px;border-bottom:1px solid var(--line);text-align:right}td:first-child,th:first-child{text-align:left}
-#log{list-style:none;margin:0;padding:0;font-size:13px}#log li{padding:5px 0;border-bottom:1px solid var(--line)}
-.hide{display:none}.otp{font-size:22px;letter-spacing:.3em;text-align:center}
+:root{
+  color-scheme:light;
+  --page:#F2E9DA; --surface:#FBF7F0; --sunk:#F5EDDF;
+  --ink:#2B2118; --mute:#75675A; --line:#DDD0BB;
+  --turmeric:#B9770E; --espresso:#3A2A1D;
+  --ok:#3F5F1F; --ok-bg:#E4EAD0; --hold:#8A4B08; --hold-bg:#F6DFB0; --bad:#9B2F1F; --bad-bg:#F2D3C9;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--page);color:var(--ink);font:15px/1.55 "Public Sans",system-ui,-apple-system,"Segoe UI",sans-serif}
+.wrap{max-width:1080px;margin:0 auto;padding:0 24px}
+header{border-bottom:1px solid var(--line)}
+header .wrap{display:flex;align-items:center;gap:14px;padding-top:18px;padding-bottom:18px;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:10px;font-weight:700;font-size:20px;letter-spacing:-.01em}
+.brand svg{width:26px;height:26px}
+header p{margin:0;color:var(--mute);flex:1;min-width:240px}
+#health{font-size:13px;color:var(--mute);display:flex;align-items:center;gap:7px}
+#health::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--mute)}
+#health.ok::before{background:#5C7F2B}#health.off::before{background:var(--bad)}
+main{display:grid;grid-template-columns:minmax(310px,400px) 1fr;gap:36px;padding-top:32px;padding-bottom:12px}
+h2{font-size:17px;font-weight:700;margin:0 0 14px;letter-spacing:-.005em}
+.panel{background:var(--surface);border:1px solid var(--line);border-radius:6px;padding:22px}
+.decision{padding:28px 30px;border-top:4px solid var(--turmeric);min-height:340px}
+label{display:block;font-size:13px;font-weight:500;color:var(--mute);margin:12px 0 4px}
+input{width:100%;padding:9px 11px;border:1px solid var(--line);border-radius:4px;background:#fff;color:var(--ink);font:inherit}
+input:focus,button:focus-visible,summary:focus-visible{outline:2px solid var(--turmeric);outline-offset:1px}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:0 10px}
+button{font:inherit;font-weight:600;padding:9px 16px;border-radius:4px;border:1px solid var(--espresso);background:transparent;color:var(--espresso);cursor:pointer}
+button:hover:not(:disabled){background:var(--sunk)}
+button.primary{background:var(--espresso);color:var(--surface)}button.primary:hover:not(:disabled){background:#2B1E13}
+button:disabled{opacity:.5;cursor:not-allowed}
+.steps{display:grid;gap:8px;margin:14px 0 6px}
+.steps button{text-align:left}
+.hint{font-size:13px;color:var(--mute);margin:8px 0 0}
+hr{border:0;border-top:1px solid var(--line);margin:20px 0 6px}
+.decision .head{display:flex;justify-content:space-between;align-items:flex-end;gap:16px;flex-wrap:wrap}
+#badge{font-size:30px;font-weight:700;letter-spacing:-.02em;line-height:1.15;display:flex;align-items:center;gap:12px}
+#badge::before{content:"";width:14px;height:14px;border-radius:50%;background:currentColor}
+#badge.approved{color:var(--ok)}#badge.held{color:var(--hold)}
+.scorebox{text-align:right}.scorebox small{display:block;color:var(--mute);font-size:13px}
+#sc{font-size:30px;font-weight:600;font-variant-numeric:tabular-nums;letter-spacing:-.02em}
+#meta{color:var(--mute);margin:6px 0 0;font-size:14px}
+.bar{position:relative;height:12px;border-radius:2px;background:var(--sunk);border:1px solid var(--line);margin:24px 0 28px}
+.bar i{position:absolute;left:0;top:0;bottom:0;background:var(--turmeric);transition:width .35s ease}
+.bar b{position:absolute;top:-7px;bottom:-7px;width:2px;background:var(--ink)}
+.bar b span{position:absolute;top:100%;left:6px;margin-top:2px;font-size:12px;font-weight:500;color:var(--mute);white-space:nowrap}
+.verify{background:var(--sunk);border:1px solid var(--line);border-radius:4px;padding:16px 18px;margin-top:6px}
+.verify p{margin:0;font-size:14px}
+.otp{font-size:24px;letter-spacing:.4em;text-align:center;font-weight:600;font-variant-numeric:tabular-nums}
+.verify .btns{display:flex;gap:8px;margin-top:10px}.verify .btns button{flex:1}
+.tag{display:inline-block;padding:5px 12px;border-radius:3px;font-weight:600;font-size:14px}
+.tag.approved{background:var(--ok-bg);color:var(--ok)}.tag.held{background:var(--hold-bg);color:var(--hold)}.tag.declined{background:var(--bad-bg);color:var(--bad)}
+.empty h2{font-size:22px;font-weight:700;letter-spacing:-.015em;margin-bottom:8px}
+.empty p{color:var(--mute);max-width:46ch;margin:0 0 10px}
+.below{display:grid;grid-template-columns:1fr 1fr;gap:36px;padding-top:28px;padding-bottom:28px;margin-top:20px;border-top:1px solid var(--line)}
+#log{list-style:none;margin:0;padding:0;font-size:14px}
+#log li{display:grid;grid-template-columns:84px 1fr;gap:10px;padding:8px 0;border-bottom:1px solid var(--line)}
+#log time{color:var(--mute);font-variant-numeric:tabular-nums}
+.stats{display:grid;grid-template-columns:1fr auto;gap:4px 16px;margin:0 0 16px;font-size:14px;max-width:340px}
+.stats dt{color:var(--mute)}.stats dd{margin:0;text-align:right;font-weight:600;font-variant-numeric:tabular-nums}
+table{width:100%;border-collapse:collapse;font-size:14px}
+th{font-weight:600;color:var(--mute);font-size:13px}
+td,th{padding:7px 8px;border-bottom:1px solid var(--line);text-align:right;font-variant-numeric:tabular-nums}
+td:first-child,th:first-child{text-align:left;padding-left:0}
+tr.best td{font-weight:700}
+.refresh{float:right;padding:3px 12px;font-size:13px}
+details{padding-bottom:36px}summary{cursor:pointer;color:var(--mute);font-size:13px}
+.hide{display:none}
+@media(max-width:820px){main,.below{grid-template-columns:1fr;gap:24px}.decision{padding:22px}#badge{font-size:26px}}
+@media(prefers-reduced-motion:reduce){.bar i{transition:none}}
 </style>
 </head>
 <body>
-<header>
-  <h1>Fraud Shield</h1>
-  <p>Behaviour-aware risk scoring with SMS OTP step-up, only when a payment looks unusual.</p>
-  <span class="pill" id="health">connecting…</span>
-</header>
+<header><div class="wrap">
+  <div class="brand">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2 4 5v6c0 5 3.4 9.3 8 11 4.6-1.7 8-6 8-11V5z" fill="#B9770E"/><path d="m8.5 12 2.5 2.5 4.5-5" stroke="#FBF7F0" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    Fraud Shield
+  </div>
+  <p>Checks every payment against the sender's habits and asks for an SMS code only when something looks off.</p>
+  <span id="health">Connecting</span>
+</div></header>
+
+<div class="wrap">
 <main>
-  <section class="card">
-    <h2>Payment simulator</h2>
-    <div class="row">
-      <div><label>API key</label><input id="key" value="demo-key"></div>
-      <div><label>Sender (demo user)</label><input id="sender"></div>
+  <section class="panel">
+    <h2>Make a payment</h2>
+    <div class="grid2">
+      <div><label for="key">API key</label><input id="key" value="demo-key"></div>
+      <div><label for="sender">Demo user</label><input id="sender"></div>
     </div>
-    <label>Phone for real SMS (optional, e.g. +919876543210; blank = mock gateway)</label><input id="phone" placeholder="+91…">
-    <div class="steps" style="margin-top:12px">
-      <button id="bHist">1. Build history</button>
-      <button id="bNormal">2. Normal payment</button>
-      <button id="bSusp" class="primary">3. Suspicious payment</button>
-      <button id="bNew">New user</button>
+    <label for="phone">Phone for a real SMS (optional)</label><input id="phone" placeholder="+919876543210">
+    <div class="steps">
+      <button id="bHist">1. Build 12 days of history</button>
+      <button id="bNormal">2. Send a normal payment</button>
+      <button id="bSusp" class="primary">3. Send a suspicious payment</button>
     </div>
-    <small>Step 1 gives the user 12 days of habits (small payments to 3 shops, one phone, daytime). New users have no baseline, so build history first.</small>
-    <label style="margin-top:14px">Custom payment</label>
-    <div class="row"><input id="rcv" value="R_shop_1" placeholder="receiver"><input id="amt" type="number" value="150" min="1"></div>
-    <div class="row" style="margin-top:8px"><input id="dev" value="D_demo_phone" placeholder="device"><input id="hr" type="number" value="15" min="0" max="23" title="hour of day"><button id="bSend">Send</button></div>
+    <p class="hint">A new user has no habits yet, so build history first. <button id="bNew" style="padding:0;border:0;background:none;text-decoration:underline;color:var(--turmeric);font-weight:600">Start with a new user</button></p>
+    <hr>
+    <h2 style="margin-top:14px;font-size:15px">Custom payment</h2>
+    <div class="grid2">
+      <div><label for="rcv">Receiver</label><input id="rcv" value="R_shop_1"></div>
+      <div><label for="amt">Amount (Rs)</label><input id="amt" type="number" value="150" min="1"></div>
+      <div><label for="dev">Device</label><input id="dev" value="D_demo_phone"></div>
+      <div><label for="hr">Hour of day (0 to 23)</label><input id="hr" type="number" value="15" min="0" max="23"></div>
+    </div>
+    <div style="margin-top:14px"><button id="bSend">Send payment</button></div>
   </section>
 
-  <section class="card">
-    <h2>Decision</h2>
-    <div id="empty" class="mute">Send a payment to see the decision.</div>
+  <section class="panel decision" aria-live="polite">
+    <div id="empty" class="empty">
+      <h2>No payment scored yet</h2>
+      <p>Build history for the demo user, then send a normal and a suspicious payment. The decision, the risk score and the SMS step appear here.</p>
+      <p>A normal payment goes through at once. An unusual one is held until the sender enters the code.</p>
+    </div>
     <div id="res" class="hide">
-      <span class="badge" id="badge"></span> <small id="meta"></small>
-      <div class="bar"><i id="fill"></i><b id="thr"></b></div>
-      <small>Risk score <span id="sc"></span> · red line = MFA threshold</small>
-      <div id="otpBox" class="hide" style="margin-top:14px">
-        <div class="mute" id="otpNote"></div>
-        <label>Enter the 6-digit code <span id="timer"></span></label>
-        <input id="otp" class="otp" maxlength="6" inputmode="numeric">
-        <div class="row" style="margin-top:8px"><button id="bVerify" class="primary">Verify code</button><button id="bWrong">Try wrong code</button></div>
+      <div class="head">
+        <div id="badge"></div>
+        <div class="scorebox"><small>Risk score</small><span id="sc"></span></div>
       </div>
-      <div id="final" class="hide" style="margin-top:12px"></div>
+      <p id="meta"></p>
+      <div class="bar"><i id="fill"></i><b id="thr"><span>Threshold</span></b></div>
+      <div id="otpBox" class="verify hide">
+        <p id="otpNote"></p>
+        <label for="otp">6-digit code <span id="timer"></span></label>
+        <input id="otp" class="otp" maxlength="6" inputmode="numeric" autocomplete="one-time-code">
+        <div class="btns"><button id="bVerify" class="primary">Verify code</button><button id="bWrong">Try a wrong code</button></div>
+      </div>
+      <div id="final" class="hide" style="margin-top:14px"></div>
     </div>
-  </section>
-
-  <section class="card">
-    <h2>Activity</h2>
-    <ul id="log"></ul>
-  </section>
-
-  <section class="card">
-    <h2>Analyst view <button id="bMetrics" style="float:right;padding:2px 10px;font-size:12px">Refresh</button></h2>
-    <div id="mx" class="mute">Press refresh.</div>
   </section>
 </main>
-<details style="max-width:1100px;margin:0 auto 24px;padding:0 24px"><summary class="mute">Advanced</summary>
-  <label>API base URL (blank = same origin)</label><input id="base" placeholder="blank = same origin">
+
+<div class="below">
+  <section><h2>Recent activity</h2><ul id="log"></ul></section>
+  <section>
+    <h2>Service and model <button id="bMetrics" class="refresh">Refresh</button></h2>
+    <div id="mx" class="hint">Press refresh to load live counts and test results.</div>
+  </section>
+</div>
+<details><summary>Advanced</summary>
+  <label for="base">API base URL</label><input id="base" placeholder="blank = same origin" style="max-width:420px">
 </details>
+</div>
 
 <script>
 const $ = id => document.getElementById(id);
@@ -104,53 +168,60 @@ function at(hour) { clock = new Date(clock.getTime() + DAY); clock.setHours(hour
 const api = (path, opts = {}) => fetch(($("base").value || "") + path, { ...opts,
   headers: { "Content-Type": "application/json", "X-API-Key": $("key").value } }).then(async r => ({ ok: r.ok, status: r.status, data: await r.json().catch(() => ({})) }));
 const post = (path, body) => api(path, { method: "POST", body: JSON.stringify(body) });
-function log(text) { const li = document.createElement("li"); li.textContent = new Date().toLocaleTimeString() + "  " + text; $("log").prepend(li); while ($("log").children.length > 8) $("log").lastChild.remove(); }
+function log(text) {
+  const li = document.createElement("li"), t = document.createElement("time"), s = document.createElement("span");
+  t.textContent = new Date().toLocaleTimeString([], { hour: "2-digit", minute: "2-digit", second: "2-digit" }); s.textContent = text;
+  li.append(t, s); $("log").prepend(li); while ($("log").children.length > 8) $("log").lastChild.remove();
+}
 
 async function pay({ receiver, amount, device, hour, phone = true, quiet = false }) {
   const r = await post("/score", { sender_id: $("sender").value, receiver_id: receiver, amount, device_id: device,
     timestamp: at(hour), phone: phone && $("phone").value ? $("phone").value : undefined });
-  if (!r.ok) { log(`error ${r.status}: ${JSON.stringify(r.data.detail || r.data)}`); return null; }
+  if (!r.ok) { log(`Error ${r.status}: ${JSON.stringify(r.data.detail || r.data)}`); return null; }
   if (!quiet) show(r.data, amount, receiver);
   return r.data;
 }
 async function history() {
   $("bHist").disabled = true;
   for (let i = 0; i < 12; i++) await pay({ receiver: HIST_RCV[i % 3], amount: 90 + Math.round(Math.random() * 70), device: HIST_DEV, hour: 10 + (i % 8), phone: false, quiet: true });
-  log("built 12 days of normal history"); $("bHist").disabled = false;
+  log("Built 12 days of normal history"); $("bHist").disabled = false;
 }
 
 function show(d, amount, receiver) {
   $("empty").classList.add("hide"); $("res").classList.remove("hide"); $("final").classList.add("hide");
   const mfa = d.decision === "mfa";
-  $("badge").textContent = mfa ? "Held: OTP required" : "Approved instantly"; $("badge").className = "badge " + (mfa ? "held" : "approved");
-  $("meta").textContent = `Rs ${amount} to ${receiver} · ${d.latency_ms} ms · model ${d.model_version}`;
+  $("badge").textContent = mfa ? "Held for verification" : "Approved"; $("badge").className = mfa ? "held" : "approved";
+  $("meta").textContent = `Rs ${amount} to ${receiver}. Scored in ${d.latency_ms} ms by model ${d.model_version}.`;
   $("sc").textContent = d.score.toFixed(3);
   const scale = Math.max(1, d.score, d.threshold * 1.5);
   $("fill").style.width = Math.min(100, d.score / scale * 100) + "%"; $("thr").style.left = d.threshold / scale * 100 + "%";
-  log(`${receiver} Rs ${amount} → ${mfa ? "OTP challenge" : "approved"} (score ${d.score.toFixed(3)})`);
+  log(`${receiver}, Rs ${amount}: ${mfa ? "code requested" : "approved"} (score ${d.score.toFixed(3)})`);
   clearInterval(timerId); $("otpBox").classList.toggle("hide", !mfa);
   if (!mfa) { challenge = null; return; }
   challenge = d; $("otp").value = "";
-  $("otpNote").textContent = d.demo_otp ? `Demo mode: SMS is mocked, so your code is ${d.demo_otp}. (In production it only arrives by SMS.)` : "A code was sent by SMS to the registered number.";
+  $("otpNote").textContent = d.demo_otp ? `Demo mode: SMS is mocked, so the code is ${d.demo_otp}. In production it only arrives by SMS.` : "A code was sent by SMS to the registered number.";
   const end = Date.now() + d.expires_in_s * 1000;
   timerId = setInterval(() => { const s = Math.max(0, Math.round((end - Date.now()) / 1000)); $("timer").textContent = `(${s}s left)`; if (!s) clearInterval(timerId); }, 500);
 }
-function final(status, text) { const f = $("final"); f.className = ""; f.innerHTML = ""; const b = document.createElement("span"); b.className = "badge " + status; b.textContent = text; f.append(b); }
+function final(status, text) { const f = $("final"); f.className = ""; f.innerHTML = ""; const b = document.createElement("span"); b.className = "tag " + status; b.textContent = text; f.append(b); }
 async function verify(code) {
   if (!challenge) return;
   const r = await post("/verify-otp", { challenge_id: challenge.challenge_id, otp: code });
-  if (r.ok && r.data.status === "approved") { final("approved", "Code correct: payment approved"); $("otpBox").classList.add("hide"); clearInterval(timerId); log("OTP verified, approved"); }
-  else if (r.ok) { final("declined", "Payment declined: " + (r.data.reason || "")); $("otpBox").classList.add("hide"); clearInterval(timerId); log("declined after wrong codes"); }
-  else if (r.status === 400 && r.data.detail && r.data.detail.attempts_left != null) { final("held", `Wrong code. ${r.data.detail.attempts_left} attempt(s) left`); log("wrong OTP"); }
-  else { final("declined", typeof r.data.detail === "string" ? r.data.detail : "Declined"); $("otpBox").classList.add("hide"); clearInterval(timerId); log("OTP failed: " + r.status); }
+  if (r.ok && r.data.status === "approved") { final("approved", "Code correct. Payment approved."); $("otpBox").classList.add("hide"); clearInterval(timerId); log("Code verified, payment approved"); }
+  else if (r.ok) { final("declined", "Payment declined: " + (r.data.reason || "")); $("otpBox").classList.add("hide"); clearInterval(timerId); log("Declined after wrong codes"); }
+  else if (r.status === 400 && r.data.detail && r.data.detail.attempts_left != null) { final("held", `Wrong code. ${r.data.detail.attempts_left} attempt(s) left.`); log("Wrong code entered"); }
+  else { final("declined", typeof r.data.detail === "string" ? r.data.detail : "Declined"); $("otpBox").classList.add("hide"); clearInterval(timerId); log("Verification failed: " + r.status); }
 }
 async function metrics() {
-  const r = await api("/metrics"); if (!r.ok) { $("mx").textContent = "Could not load metrics (check API key)."; return; }
-  const m = r.data, t = (m.evaluation || {}).test || {}, f = x => x == null ? "-" : (+x).toFixed(3);
-  let html = `<p>Scored <b>${m.counts.scored}</b> · MFA triggered <b>${m.counts.mfa_triggered}</b> · approved <b>${m.counts.approved}</b> · declined <b>${m.counts.declined}</b><br>Latency p50 <b>${m.latency_ms.p50 ?? "-"}</b> ms, p95 <b>${m.latency_ms.p95 ?? "-"}</b> ms · SMS: ${m.sms_mode}</p>`;
-  html += "<table><tr><th>Model (test set)</th><th>PR-AUC</th><th>Recall</th><th>Prec.</th><th>F1</th></tr>" +
-    Object.entries(t).map(([k, v]) => `<tr><td>${k}</td><td>${f(v.pr_auc)}</td><td>${f(v.recall)}</td><td>${f(v.precision)}</td><td>${f(v.f1)}</td></tr>`).join("") + "</table>";
-  $("mx").innerHTML = html;
+  const r = await api("/metrics"); if (!r.ok) { $("mx").textContent = "Could not load metrics. Check the API key."; return; }
+  const m = r.data, t = (m.evaluation || {}).test || {}, f = x => x == null ? "-" : (+x).toFixed(3), v = x => x ?? "-";
+  const best = Math.max(...Object.values(t).map(x => x.pr_auc));
+  $("mx").className = "";
+  $("mx").innerHTML = `<dl class="stats"><dt>Payments scored</dt><dd>${m.counts.scored}</dd><dt>Sent for verification</dt><dd>${m.counts.mfa_triggered}</dd>
+    <dt>Approved</dt><dd>${m.counts.approved}</dd><dt>Declined</dt><dd>${m.counts.declined}</dd>
+    <dt>Median response</dt><dd>${v(m.latency_ms.p50)} ms</dd><dt>Slowest 5%</dt><dd>${v(m.latency_ms.p95)} ms</dd><dt>SMS gateway</dt><dd>${m.sms_mode}</dd></dl>
+    <table><tr><th>Test results by model</th><th>PR-AUC</th><th>Recall</th><th>Precision</th><th>F1</th></tr>` +
+    Object.entries(t).map(([k, x]) => `<tr class="${x.pr_auc === best ? "best" : ""}"><td>${k}</td><td>${f(x.pr_auc)}</td><td>${f(x.recall)}</td><td>${f(x.precision)}</td><td>${f(x.f1)}</td></tr>`).join("") + "</table>";
 }
 
 $("bHist").onclick = history;
@@ -161,11 +232,13 @@ $("bNew").onclick = newUser;
 $("bVerify").onclick = () => verify($("otp").value);
 $("bWrong").onclick = () => verify("000000");
 $("bMetrics").onclick = metrics;
+
 const RENDER_URL = "https://fraud-shield-project-nx23.onrender.com";
 const sameHost = ["localhost", "127.0.0.1", new URL(RENDER_URL).hostname].includes(location.hostname);
 $("base").value = sameHost ? "" : RENDER_URL;   // opened from GitHub Pages or a file: call the Render API
 newUser();
-api("/health").then(r => { $("health").textContent = r.ok ? `online · ${r.data.model_version} · SMS ${r.data.sms_mode}` : "offline"; }).catch(() => { $("health").textContent = "offline"; });
+api("/health").then(r => { $("health").className = r.ok ? "ok" : "off"; $("health").textContent = r.ok ? `Online, model ${r.data.model_version}, SMS ${r.data.sms_mode}` : "Offline"; })
+  .catch(() => { $("health").className = "off"; $("health").textContent = "Offline"; });
 </script>
 </body>
 </html>

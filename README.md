@@ -1,4 +1,4 @@
-# 🛡️ Fraud Shield – AI-Powered Transaction Fraud Detection System
+# Fraud Shield – AI-Powered Transaction Fraud Detection System
 
 **Fraud Shield** is an AI-powered financial transaction monitoring system that detects potentially fraudulent transactions using Machine Learning and behavioral analysis. It analyzes transaction patterns, calculates fraud risk scores, and triggers Multi-Factor Authentication (MFA) through OTP verification whenever suspicious activity is detected.
 
@@ -6,18 +6,18 @@ The main objective is to improve digital payment security by identifying unusual
 
 ---
 
-## 🚀 Features
+##  Features
 
-- 🤖 **Machine Learning-Based Detection:** Uses XGBoost and Isolation Forest for fraud analysis.
-- ⚡ **Real-Time Transaction Scoring:** Evaluates transactions and generates fraud risk scores.
-- 📊 **Behavioral Analysis:** Analyzes transaction amount, frequency, device usage, receiver history, and timing.
-- 🔐 **OTP-Based Authentication:** Triggers additional verification for suspicious transactions.
-- 📈 **Risk Assessment:** Classifies transactions based on a predefined risk threshold.
-- 💾 **Transaction Management:** Stores transaction records and verification status using SQLite.
-- 📉 **Performance Monitoring:** Tracks fraud detection metrics and API response latency.
-- 🌐 **Interactive Dashboard:** Provides a user-friendly interface for transaction simulation and monitoring.
+-  **Machine Learning-Based Detection:** Uses XGBoost and Isolation Forest for fraud analysis.
+-  **Real-Time Transaction Scoring:** Evaluates transactions and generates fraud risk scores.
+-  **Behavioral Analysis:** Analyzes transaction amount, frequency, device usage, receiver history, and timing.
+-  **OTP-Based Authentication:** Triggers additional verification for suspicious transactions.
+-  **Risk Assessment:** Classifies transactions based on a predefined risk threshold.
+-  **Transaction Management:** Stores transaction records and verification status using SQLite.
+-  **Performance Monitoring:** Tracks fraud detection metrics and API response latency.
+-  **Interactive Dashboard:** Provides a user-friendly interface for transaction simulation and monitoring.
 
-## 🧠 How It Works
+##  How It Works
 
 Fraud Shield follows a multi-layered fraud detection approach:
 
@@ -31,7 +31,7 @@ Fraud Shield follows a multi-layered fraud detection approach:
 6. **OTP Verification:** The user verifies the transaction using a six-digit OTP.
 7. **Final Decision:** The transaction is approved after successful verification or declined if verification fails or expires.
 
-## 🛠️ Tech Stack
+##  Tech Stack
 
 | Category | Technologies |
 |---|---|
@@ -47,7 +47,7 @@ Fraud Shield follows a multi-layered fraud detection approach:
 | SMS Integration | Twilio |
 | Development Environment | Jupyter Notebook |
 
-## 🤖 Machine Learning Implementation
+##  Machine Learning Implementation
 
 The project uses behavioral transaction features to identify suspicious activities.
 
@@ -90,7 +90,7 @@ The final model achieves an F1-score of approximately **68.31%** and PR-AUC of a
 
 *Note: These results are based on synthetic transaction data and do not represent real-world banking performance.*
 
-## 📂 Project Structure
+## Project Structure
 
 ```text
 Fraud-Shield-Project/
@@ -182,7 +182,7 @@ The frontend is served directly through the FastAPI backend.
 http://127.0.0.1:8000/docs
 ```
 
-## 🔑 API Endpoints
+##  API Endpoints
 
 | HTTP Method | Endpoint | Description |
 |---|---|---|
@@ -201,7 +201,7 @@ X-API-Key: demo-key
 
 For production, configure a secure key using the `FRAUD_SHIELD_API_KEY` environment variable.
 
-## 🔐 Security Implementation
+##  Security Implementation
 
 - API key-based authentication.
 - Secure OTP hash storage using HMAC.
@@ -223,7 +223,7 @@ For production, configure a secure key using the `FRAUD_SHIELD_API_KEY` environm
 - Cloud deployment and scalable infrastructure.
 - Continuous model improvement using updated transaction data.
 
-## 🎯 Project Objective
+##  Project Objective
 
 Fraud Shield demonstrates how Machine Learning, behavioral analytics, and multi-factor authentication can work together to improve digital payment security.
 
@@ -231,15 +231,14 @@ It aims to minimize financial fraud, identify suspicious transaction patterns, a
 
 ---
 
-## 👩‍💻 Developed By
+##  Developed By
 
 **Muskan Agrawal**
+**Yashi Agrawal**
+**Harsh Sharma**
+**Swayam Pokhriyal**
 
 B.Tech – Artificial Intelligence & Machine Learning
-
-GitHub: [@muskanag037-rgb](https://github.com/muskanag037-rgb)
-
----
 
 ⭐ If you find this project interesting, don't forget to star the repository!
 
